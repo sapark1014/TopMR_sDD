@@ -1,6 +1,6 @@
-# TopMR & sDD: Topological Malignant Regions and Signed Distance-Density Analysis
+# TopMR & sDD: Topological Malignant Region and Signed Distance-Density Analysis
 
-A computational framework for spatial analysis of tumor microenvironments using topological data analysis (TDA) and spatial metrics. This tool identifies **Topological Malignant Regions (TopMR)** and computes **signed distance-density (sDD)** features to characterize malignant-immune cell interactions in point cloud data.
+A computational framework for spatial analysis of tumor microenvironments using topological data analysis (TDA) and spatial metrics. This tool identifies **Topological Malignant Region (TopMR)** and computes **signed distance-density (sDD)** features to characterize malignant-immune cell interactions in point cloud data.
 
 ---
 
@@ -102,7 +102,7 @@ Input Data (TSV files)
 │                                         │
 │  1. Load cell coordinates by phenotype  │
 │  2. Compute persistent homology         │
-│  3. Identify TopMR regions              │
+│  3. Identify TopMR                      │
 │  4. Calculate signed distance maps      │
 │  5. Compute density maps                │
 │  6. Generate sDD planes                 │
@@ -138,6 +138,40 @@ This will:
 - Process all `.txt` files in `aggregate_data_comparison/`
 - Analyze `Malignant` vs `MP` (CD163+) cell interactions
 - Save results to `result_TopMR/`
+
+---
+
+### Cell Diameter Configuration
+
+The analysis uses cell diameter to automatically configure spatial parameters. The default is 25 pixels, but this can be customized:
+```bash
+python main_all.py --all --cell_diameter 30
+```
+
+**Parameters affected by cell diameter:**
+- `LENGTH_LIMIT` = 2 × cell_diameter (triangle edge length threshold)
+- `kernel_window_size` = 8 × cell_diameter (density estimation kernel)
+
+**Example for different cell sizes:**
+```bash
+# Default (DLBCL malignant cells, ~25 μm)
+python main_all.py --all --cell_diameter 25
+
+# Small cells 
+python main_all.py --all --cell_diameter 15
+
+# Large cells
+python main_all.py --all --cell_diameter 30
+```
+
+**Combined with other options:**
+```bash
+python main_all.py --all \
+    --cell_diameter 20 \
+    --phenotype_pairs "Malignant:MP,Malignant:CD8+ T" \
+    --input_dir my_data \
+    --output_dir my_results
+```
 
 ---
 
@@ -256,7 +290,7 @@ result_TopMR/
     └── <Source>_<Target>/
         ├── ptcloud.png                      # Point cloud visualization
         ├── <Source>.png                     # Simplicial complex overlay
-        ├── mask.png                         # TopMR region mask
+        ├── mask.png                         # TopMR mask
         ├── dist.png                         # Signed distance map
         ├── distance.png                     # Distance map with boundaries
         ├── <Source>_DistMap_<Target>.png    # Distance map + target cells
@@ -293,6 +327,10 @@ result_TopMR/
 
 ## Computational Details
 
+### Cell Diameter
+
+Configurable via `--cell_diameter` (default: 25 pixels). This parameter should match the average diameter of cells in your images. In the current implementation, **1 pixel = 1 μm** (micrometer). 
+
 ### Topological Resolution
 
 The topological resolution parameter `ε` is automatically computed as:
@@ -316,7 +354,7 @@ d(x) = { -dist(x, ∂R)  if x ∈ R
 ```
 
 where:
-- `R` = TopMR region
+- `R` = TopMR
 - `∂R` = boundary of TopMR
 - `dist(x, ∂R)` = Euclidean distance to boundary
 
@@ -329,7 +367,7 @@ Density `ρ(x)` is computed using Gaussian kernel density estimation:
 ```
 
 where:
-- `K_σ` = Gaussian kernel with bandwidth `σ = 40` pixels
+- `K_σ` = Gaussian kernel with bandwidth `σ = 40` pixels (In the case of DLBCL described in the manuscript, σ = 0.2 × 4 × φ)
 - `xᵢ` = malignant cell positions
 
 ---

@@ -250,8 +250,9 @@ def dist_histogram(dist_mat, data, folder_name, label):
 def compute_density_map(points, folder_name, label):
 
   den_mat = np.zeros((int(uni_const.SZ_X),int(uni_const.SZ_Y)))
-
-  kernel_window_size = 200
+ 
+  phi = 2 * uni_const.CELL_DIAMETER
+  kernel_window_size = 4 * phi  # = 8 * CELL_DIAMETER
  
   if kernel_window_size % 2 == 0:  # Check if it's even
     kernel_window_size += 1  # Increment by 1 to make it odd

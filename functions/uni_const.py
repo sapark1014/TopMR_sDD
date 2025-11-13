@@ -5,7 +5,8 @@ import os
 SZ_X = 1.0
 SZ_Y = 1.0
 SZ_BIN = 50
-LENGTH_LIMIT = 50
+CELL_DIAMETER = 25  
+LENGTH_LIMIT = 2 * CELL_DIAMETER
 TRI_SIDE_LENGTH_LIMIT = LENGTH_LIMIT*math.sqrt(2.0)
 WEIGHTED = False
 SAVE_PERSIST_BAR = True
@@ -41,6 +42,18 @@ LABEL_MAPPER = {\
   #T-cell active
   "Tcell": "Tcell", \
   }
+
+def set_cell_diameter(diameter):
+    """
+    Update cell diameter and dependent parameters
+    
+    Args:
+        diameter: Cell diameter in pixels
+    """
+    global CELL_DIAMETER, LENGTH_LIMIT, TRI_SIDE_LENGTH_LIMIT
+    CELL_DIAMETER = diameter
+    LENGTH_LIMIT = 2 * CELL_DIAMETER
+    TRI_SIDE_LENGTH_LIMIT = LENGTH_LIMIT * math.sqrt(2.0)
 
 def label_check(label1, label2=''):
   # if(label1 == "Other" or label2 == "Other" or

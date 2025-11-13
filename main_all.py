@@ -2,14 +2,15 @@ import argparse
 import subprocess
 import os
 
-def run_all(input_dir, output_dir, phenotype_pairs, save_figures, phenotype_mapping):
+def run_all(input_dir, output_dir, phenotype_pairs, save_figures, phenotype_mapping, cell_diameter):
     print("\n[1] Running TopMR analysis...")
     # Pass arguments to batch_TopMR.py
     cmd = [
         "python", "functions/batch_TopMR.py",
         "--input_dir", input_dir,
         "--output_dir", output_dir,
-        "--phenotype_pairs", phenotype_pairs
+        "--phenotype_pairs", phenotype_pairs,
+        "--cell_diameter", str(cell_diameter)  # Add this
     ]
     
     # Add phenotype mapping if specified
@@ -60,7 +61,7 @@ def main():
         "--phenotype_pairs",
         type=str,
         default="Malignant:MP",
-        help="Phenotype pairs to analyze, separated by comma. Format: 'Source1-Target1,Source2-Target2' (default: Malignant-MP)"
+        help="Phenotype pairs to analyze, separated by comma. Format: 'Source1:Target1,Source2:Target2' (default: Malignant:MP)"
     )
     
     parser.add_argument(
@@ -68,6 +69,14 @@ def main():
         type=str,
         default=None,
         help="Path to JSON file containing phenotype mapping (optional). If not provided, uses default mapping."
+    )
+    
+    # Cell diameter parameter
+    parser.add_argument(
+        "--cell_diameter",
+        type=float,
+        default=25.0,
+        help="Average cell diameter in pixels (default: 25). Affects LENGTH_LIMIT (2×diameter) and density kernel size (8×diameter)."
     )
     
     # Figure saving option
@@ -79,6 +88,7 @@ def main():
     )
 
     args = parser.parse_args()
+    
     # Parse phenotype pairs
     pairs = []
     for pair_str in args.phenotype_pairs.split(','):
@@ -91,7 +101,8 @@ def main():
             output_dir=args.output_dir,
             phenotype_pairs=args.phenotype_pairs,
             save_figures=args.save_figures,
-            phenotype_mapping=args.phenotype_mapping
+            phenotype_mapping=args.phenotype_mapping,
+            cell_diameter=args.cell_diameter  
         )
     else:
         print("Please specify --all to run the pipeline")

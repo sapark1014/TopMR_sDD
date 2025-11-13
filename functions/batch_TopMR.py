@@ -4,6 +4,7 @@ from compute_TopMR import run_analysis
 import argparse
 import json
 import sys
+import uni_const
 
 def load_phenotype_mapping(mapping_file):
     """
@@ -138,7 +139,18 @@ if __name__ == "__main__":
         help="Path to JSON file containing phenotype mapping (optional)"
     )
     
+    parser.add_argument(
+        "--cell_diameter",
+        type=float,
+        default=25.0,
+        help="Average cell diameter in pixels (default: 25)"
+    )
+    
     args = parser.parse_args()
+    
+    if args.cell_diameter != 25.0:
+        print(f"\n[Parameter Configuration]")
+        uni_const.set_cell_diameter(args.cell_diameter)
     
     # Parse phenotype pairs
     pairs = []
