@@ -377,13 +377,13 @@ where:
 If you use this code in your research, please cite:
 
 ```bibtex
-@article{park2025spatial,
-  title={Spatial Analysis of Malignant-Immune Cell Interactions in the Tumor Microenvironment Using Topological Data Analysis},
-  author={Park, Seol Ah and Kim, Yongsoo and D{\l}otko, Pawe{\l} and Gurnari, Davide and Hahn, Jooyoung},
-  journal={bioRxiv},
-  pages={2025--03},
-  year={2025},
-  publisher={Cold Spring Harbor Laboratory}
+@article{park2026spatial,
+  title={Spatial analysis of malignant-immune cell interactions in the tumor microenvironment using topological data analysis},
+  author={Park, Seol Ah and Gurnari, Davide and D{\l}otko, Pawe{\l} and Kim, Yongsoo and Hahn, Jooyoung},
+  journal={npj Syst Biol Appl},
+  pages={2026--06},
+  year={2026},
+  publisher={Nature Publishing Group}
 }
 ```
 
