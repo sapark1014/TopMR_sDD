@@ -376,14 +376,17 @@ where:
 
 If you use this code in your research, please cite:
 
+Park, S. A., Gurnari, D., Dłotko, P., Kim, Y. & Hahn, J. Spatial analysis of malignant-immune cell interactions in the tumor microenvironment using topological data analysis. *npj Syst. Biol. Appl.* **12**, 141 (2026). https://doi.org/10.1038/s41540-026-00763-7
+
 ```bibtex
 @article{park2026spatial,
   title={Spatial analysis of malignant-immune cell interactions in the tumor microenvironment using topological data analysis},
   author={Park, Seol Ah and Gurnari, Davide and D{\l}otko, Pawe{\l} and Kim, Yongsoo and Hahn, Jooyoung},
-  journal={npj Syst Biol Appl},
-  pages={2026--06},
+  journal={npj Systems Biology and Applications},
+  volume={12},
+  pages={141},
   year={2026},
-  publisher={Nature Publishing Group}
+  doi={10.1038/s41540-026-00763-7}
 }
 ```
 
@@ -391,10 +394,7 @@ If you use this code in your research, please cite:
 
 ## License
 
-This code is shared solely for research and review purposes.  
-It is not yet formally published, and redistribution or public sharing of the code in any form is not permitted.  
-Please contact the corresponding author for permissions or specific use cases.  
-A formal open-source license will be added after journal publication.
+This code is released under the MIT License. See [LICENSE](LICENSE).
 
 ---
 
